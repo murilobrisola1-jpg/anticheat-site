@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anticheat Launcher - Download</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0d0d0d;
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #1a1a1a;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(255,255,255,0.1);
+    }
+    button {
+      margin-top: 15px;
+      padding: 12px 20px;
+      background: #0066ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #0050cc;
+    }
+    #keyBox {
+      margin-top: 15px;
+      padding: 12px;
+      font-size: 18px;
+      background: #111;
+      border-radius: 8px;
+      border: 1px solid #444;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Launcher Anticheat</h1>
+    <p>Clique no botão abaixo para gerar sua chave única e liberar o download.</p>
+
+    <button onclick="gerarKey()">Gerar Key</button>
+    <div id="keyBox">Nenhuma key gerada ainda.</div>
+
+    <button onclick="baixar()">Baixar Launcher</button>
+  </div>
+
+  <script>
+    function gerarKey() {
+      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+      let key = "";
+      for (let i = 0; i < 25; i++) {
+        key += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      document.getElementById("keyBox").innerText = key;
+      localStorage.setItem("anticheat_key", key);
+    }
+
+    function baixar() {
+      const key = localStorage.getItem("anticheat_key");
+      if (!key) {
+        alert("Gere uma key antes de baixar!");
+        return;
+      }
+      window.location.href = "launcher.zip";
+    }
+  </script>
+</body>
+</html>
